@@ -1,0 +1,501 @@
+body{
+    margin:0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgba(94, 142, 247, 0.1) 0%, rgba(94, 142, 247, 0) 100%), #121212;
+    background-attachment: fixed;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 23px 24px 0px;
+    gap: 8px;
+
+    background: #121212;
+}
+
+.nav-title{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    gap: 8px;
+}
+
+.nav-subtitle{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: center;
+
+    color: rgba(254, 254, 254, 0.5);
+    
+    margin: 0;
+}
+
+.nav-header-accent{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 44px;
+
+    color: #5E8EF7;
+
+    margin: 0;
+}
+
+.nav-header{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 44px;
+
+    color: #FEFEFE;
+
+    margin: 0;
+}
+
+.nav-tabs{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+}
+
+.tab{
+    /* Conversion Button */
+    box-sizing: border-box;
+
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+
+    width: 162px;
+    height: 50px;
+
+    background:none;
+    border: none;
+    color: #FEFEFE;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+
+    position:relative;
+
+    transition: color 0.3s ease;
+}
+
+.tab::after{
+    content: "";
+    position: absolute;
+    left:0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #709BF8;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.tab:hover::after, .tab.active::after{
+    transform:scaleX(1);
+    transform-origin: left;
+}
+
+.tab:hover{
+    color: #709BF8;
+}
+
+.conversion{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 51px 65px 51px 66px;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 1129px;
+    margin: 32px auto;
+    box-sizing: border-box;
+
+    background: #252525;
+    border-radius: 50px;
+}
+
+.conversion-card-header-header{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 44px;
+
+    color: #FEFEFE;
+
+    margin:0;
+}
+
+.conversion-card-header-subtitle{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+
+    color: #FEFEFE;
+    margin: 0;
+}
+
+.conversion-card-header{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 6px;
+    margin-bottom: 48px;
+}
+
+.conversion-card-input-field{
+    padding: 12px 16px;
+
+    width: 100%;
+    height: 49px;
+
+    background: rgba(85, 85, 85, 0.3333);
+    border: 0px solid #5E8EF7;
+    border-radius: 8px;
+    outline:none;
+
+    box-sizing: border-box;
+    color: #FEFEFE;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+}
+
+.conversion-card-input-field:focus{
+    border: 1px solid #5E8EF7;
+    border-radius: 8px;
+}
+
+.conversion-card-input-label{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 140%;
+
+    color: #FEFEFE;
+}
+
+.conversion-card-input{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+    max-width: 474px;
+}
+
+
+.conversion-card-input-buttons-convert{
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+
+    width: 128px;
+    height: 50px;
+
+    border: 1px solid #5E8EF7;
+    border-radius: 8px;
+
+    background:none;
+    color: #5E8EF7;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+
+    margin-top:16px;
+
+    position:relative;
+    overflow: hidden;
+    z-index: 0;
+
+    transition: color 0.3s ease;
+}
+
+.conversion-card-input-buttons-clear{
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+
+    width: 128px;
+    height: 50px;
+
+    border: 1px solid #5E8EF7;
+    border-radius: 8px;
+
+    background:none;
+    color: #5E8EF7;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+
+    margin-top:16px;
+
+    position:relative;
+    overflow: hidden;
+    z-index: 0;
+
+    transition: color 0.3s ease;
+}
+
+.conversion-card-input-buttons{
+    display: flex;
+    gap: 18px;
+}
+
+.conversion-card-input-buttons-convert::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #5E8EF7;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.conversion-card-input-buttons-convert:hover::after{
+    transform:scaleX(1);
+}
+
+.conversion-card-input-buttons-convert:hover{
+    color: #FEFEFE;
+}
+
+.conversion-card-input-buttons-clear::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #5E8EF7;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.conversion-card-input-buttons-clear:hover::after{
+    transform:scaleX(1);
+}
+
+.conversion-card-input-buttons-clear:hover{
+    color: #FEFEFE;
+}
+
+.conversion-card-input-text{
+
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 140%;
+
+    color: #000000;
+}
+
+.conversion-card-input-error{
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    background: #E49E97;
+    border-radius: 10px;
+
+    margin-top: 16px;
+}
+
+.conversion-card-output-header{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 19px;
+
+    color: #FFFFFF;
+
+    margin: 0;
+}
+
+.conversion-card-output{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+    max-width: 433px;
+}
+
+.conversion-card-body{
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+
+.conversion-card-output-result{
+    box-sizing: border-box;
+    padding: 16px;
+
+    width: 100%;
+
+    background: rgba(85, 85, 85, 0.333333);
+    border: 1px solid #5E8EF7;
+    border-radius: 25px;
+}
+
+.conversion-card-output-result-bits-sign{  
+
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+}
+
+.conversion-card-output-result-bits-exponent{  
+
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+}
+
+.conversion-card-output-result-bits-mantissa{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+}
+
+.conversion-card-output-result-bits{
+    display: flex;
+    gap: 24px;
+}
+
+.conversion-card-output-result-hex-field{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+
+    color: #FFFFFF;
+
+    margin:0;
+}
+
+.conversion-card-output-result-hex{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.conversion-card-output-divider{
+    height: 1px;
+    left: 0px;
+    right: 0px;
+    top: 77px;
+
+    margin-top: 16px;
+    margin-bottom: 16px;
+
+    background: #D9D9D9;
+}
+
+#conversion-card-output-result-bits-sign_answer{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    word-break: break-all;
+    color: #EBA29B;
+}
+
+#conversion-card-output-result-bits-exponent_answer{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    word-break: break-all;
+    color: #BBFCB4;
+}
+
+#conversion-card-output-result-bits-mantissa_answer{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    word-break: break-all;
+    color: #B3D8FB;
+}
+
+#conversion-card-output-result-hex-answer{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    word-break: break-all;
+    color: #F2CD8D;
+}
+
+.conversion-card-output-result-bits-field{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mantissa-field{
+    flex: 1;
+    min-width: 0;
+}

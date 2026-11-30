@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Binary 32-bit Floating-Point Machine</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="nav">
+            <div class="nav-title">
+                <p class = "nav-subtitle">CSARCH2 · Case Study 2 · Group 2 · S03</p>
+                <p class = "nav-header"><span class = "nav-header-accent">Machine 2</span> Binary 32-bit Floating-Point Machine</p>
+            </div>
+            <div class="nav-tabs">
+                <button class ="tab active">CONVERSION</button>
+                <button class ="tab">ROUNDING</button>
+                <button class ="tab">ARITHMETIC</button>
+            </div>
+        </header>
+        <header class="conversion">
+
+            <div class="conversion-card">
+                <div class="conversion-card-header">
+                    <p class="conversion-card-header-header">Decimal to single precision</p>
+                    <p class="conversion-card-header-subtitle">Type any decimal, or NaN / Infinity / -Infinity</p>
+                </div>
+
+                <div class="conversion-card-body">
+                    <div class ="conversion-card-input">
+                        <label for="conversion-card-input-field-id" class="conversion-card-input-label">Decimal number</label>
+                        <input id="conversion-card-input-field-id" class="conversion-card-input-field" type="text" placeholder="ex. 0.1, -5.75, NaN">
+
+                        <div class="conversion-card-input-buttons">
+                            <button class ="conversion-card-input-buttons-convert">Convert</button>
+                            <button class ="conversion-card-input-buttons-clear">Clear</button>
+                        </div>
+
+                        <div class = "conversion-card-input-error">
+                            <p class = "conversion-card-input-text" hidden>ERROR: The input is not a valid decimal number.</p>
+                        </div>
+                    </div>
+                    <div class ="conversion-card-output">
+                        <p class ="conversion-card-output-header">Result</p>
+                        <div class ="conversion-card-output-result">
+                            <div class ="conversion-card-output-result-bits">
+                                <div class="conversion-card-output-result-bits-field">
+                                    <p class = "conversion-card-output-result-bits-sign">Sign</p>
+                                    <p id ="conversion-card-output-result-bits-sign_answer" ></p>
+                                </div>
+                                <div class="conversion-card-output-result-bits-field">
+                                    <p class = "conversion-card-output-result-bits-exponent">Exponent</p>
+                                    <p id ="conversion-card-output-result-bits-exponent_answer" ></p>
+                                </div>
+                                <div class="conversion-card-output-result-bits-field mantissa-field">
+                                    <p class = "conversion-card-output-result-bits-mantissa">Mantissa</p>
+                                    <p id ="conversion-card-output-result-bits-mantissa_answer" ></p>
+                                </div>
+                            </div>
+                            <div class ="conversion-card-output-divider">
+                            </div>
+                            <div class ="conversion-card-output-result-hex">
+                                <p class="conversion-card-output-result-hex-field">Hexadecimal</p>
+                                <p id ="conversion-card-output-result-hex-answer" ></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <script src="js/main.js"></script>
+        <script src="js/convert.js"></script>
+        <script src="js/utils.js"></script>
+    </body>
+</html>
