@@ -3,6 +3,9 @@ body{
     min-height: 100vh;
     background: linear-gradient(180deg, rgba(94, 142, 247, 0.1) 0%, rgba(94, 142, 247, 0) 100%), #121212;
     background-attachment: fixed;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .nav {
@@ -511,6 +514,65 @@ body{
 .tab:focus-visible{
     outline: 2px solid #709BF8;
     outline-offset: -2px;
+}
+
+.footer-members{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+
+    margin: 0;
+    margin-left: 48px;
+
+    color: rgba(254, 254, 254, 0.5);
+}
+
+.footer-github{
+
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+
+    text-decoration-line: underline;
+
+    color: rgba(254, 254, 254, 0.5);
+}
+
+.footer-video{
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+
+    text-decoration-line: underline;
+
+    color: rgba(254, 254, 254, 0.5);
+}
+
+.footer-links{
+    margin:0;
+    color: rgba(254, 254, 254, 0.5);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.footer{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;  
+
+    flex-wrap:wrap;
+    gap: 12px;
+    margin-top: auto;
+
+    background: #121212;
 }
 
 .rounding-answer{
