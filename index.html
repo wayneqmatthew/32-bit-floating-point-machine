@@ -13,12 +13,12 @@
                 <p class = "nav-header"><span class = "nav-header-accent">Machine 2</span> Binary 32-bit Floating-Point Machine</p>
             </div>
             <div class="nav-tabs">
-                <button class ="tab active">CONVERSION</button>
-                <button class ="tab">ROUNDING</button>
+                <button class ="tab active" data-target="conversion-section">CONVERSION</button>
+                <button class ="tab" data-target="rounding-section">ROUNDING</button>
                 <button class ="tab">ARITHMETIC</button>
             </div>
         </header>
-        <header class="conversion">
+        <header class="conversion" id="conversion-section">
 
             <div class="conversion-card">
                 <div class="conversion-card-header">
@@ -68,6 +68,9 @@
                 </div>
             </div>
         </header>
+        <section class="conversion" id="rounding-section">
+            <p class="conversion-card-header-header">Rounding (coming soon)</p>
+        </section>
         <script src="js/main.js"></script>
         <script src="js/convert.js"></script>
         <script src="js/utils.js"></script>
