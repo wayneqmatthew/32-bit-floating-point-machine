@@ -499,3 +499,24 @@ body{
     flex: 1;
     min-width: 0;
 }
+
+.is-hidden{
+    display: none !important;
+}
+
+.tab:focus{
+    outline: none;
+}
+
+.tab:focus-visible{
+    outline: 2px solid #709BF8;
+    outline-offset: -2px;
+}
+
+.rounding-answer{
+    margin: 4px 0 16px;
+    font-family: 'Inter', monospace;
+    font-size: 16px;
+    word-break: break-all;
+    color: #B3D8FB;
+}
