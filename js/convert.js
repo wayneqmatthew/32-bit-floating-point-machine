@@ -1,105 +1,279 @@
 const convertBtn = document.querySelector(".conversion-card-input-buttons-convert");
 const clearBtn = document.querySelector(".conversion-card-input-buttons-clear");
-const conversionInput = document.getElementById("conversion-card-input-field-id");
-const conversionError = document.querySelector(".conversion-card-input-text");
-const conversionSign = document.getElementById("conversion-card-output-result-bits-sign_answer");
-const conversionExponent = document.getElementById("conversion-card-output-result-bits-exponent_answer");
-const conversionMantissa = document.getElementById("conversion-card-output-result-bits-mantissa_answer");
-const conversionHex = document.getElementById("conversion-card-output-result-hex-answer");
-
-const BINARY32_FRACTION_BITS = 23n;
-const BINARY32_HIDDEN_BIT = 1n << BINARY32_FRACTION_BITS;
-const BINARY32_SIGN_MASK = 0x80000000n;
-const BINARY32_INFINITY = 0x7F800000n;
 
 convertBtn.addEventListener("click", () => {
-    const bits = decimalToBinary32(conversionInput.value.trim());
-    conversionError.hidden = bits !== null;
-    renderConversion(bits);
+    const input = document.getElementById("conversion-card-input-field-id");
+    const inputText = input.value.trim();
+    const errorBox= document.querySelector(".conversion-card-input-text");
+
+    const regexA = /^[+-]?\d*\.\d+$/i;
+    const regexB = /^[+-]?\d+\.\d*$/i;
+    const regexC = /^[+-]?\d*\.\d+e[+-]?\d+$/i;
+    const regexD = /^[+-]?\d+\.\d*e[+-]?\d+$/i;
+    const regexE = /^[+-]?\d+e[+-]?\d+$/i;
+    const regexF = /^[+-]?\d+$/i;
+
+    errorBox.hidden = true;
+
+    if (inputText == ""){
+        errorBox.hidden=false;
+    }
+    else if (inputText.toLowerCase() == "nan" || inputText.toLowerCase() == "qnan"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "0";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "11111111";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "10000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0x7FC00000";
+    }
+    else if (inputText.toLowerCase() == "snan"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "0";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "11111111";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "01000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0x7FA00000";
+    }
+    else if (inputText.toLowerCase() == "-infinity" || inputText.toLowerCase() == "-inf"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "1";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "11111111";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "00000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0xFF800000";
+    }
+
+    else if (inputText.toLowerCase() == "+infinity" || inputText.toLowerCase() == "infinity" || inputText.toLowerCase() == "inf"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "0";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "11111111";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "00000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0x7F800000";
+    }
+    else if (inputText.toLowerCase() == "+0"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "0";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "00000000";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "00000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0x00000000";
+    }
+    else if (inputText.toLowerCase() == "-0"){
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "1";
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "00000000";
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "00000000000000000000000";
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = "0x80000000";
+    }
+    else if (regexA.test(inputText) || regexB.test(inputText) || regexC.test(inputText) || regexD.test(inputText) || regexE.test(inputText) || regexF.test(inputText)){        
+        const num = Number(inputText);
+
+
+        let baseNum, decimalNum, quotient, remainder, product;
+        let baseNumStr = "";
+        let decimalNumStr = "";
+        let exponentOldIdx = 0;
+        let exponentNewIdx = 0;
+        let e, ePrime;
+
+        let signRepBit = "";
+        let exponentRepBits = "";
+        let mantissaRepBits = "";
+        let allRepBits = "";
+        
+        if (inputText[0] == "-"){
+            signRepBit = "1";
+        }
+        else{
+            signRepBit = "0";
+        }
+
+        if (!Number.isFinite(num)){
+            exponentRepBits = "11111111";
+            mantissaRepBits = "00000000000000000000000";
+        }
+        else if (num == 0){
+            exponentRepBits = "00000000";
+            mantissaRepBits = "00000000000000000000000";
+        }
+        else{
+            const absolNum = Math.abs(Number(inputText));
+            baseNum = Math.floor(absolNum);
+            decimalNum = absolNum - baseNum;
+
+            quotient = baseNum;
+            while (quotient > 0){
+                remainder = quotient % 2;
+                quotient = Math.floor(quotient / 2);
+                baseNumStr = remainder + baseNumStr;
+            }
+
+            product = decimalNum;
+            while(product > 0){
+                product = product * 2;
+
+                if (product >= 1.0){
+                    product = product - 1;
+                    decimalNumStr = decimalNumStr + "1";
+                }
+                else{
+                    decimalNumStr = decimalNumStr + "0";
+                }
+            }
+
+            if (baseNum > 0){
+                exponentOldIdx = (baseNumStr + "." + decimalNumStr).indexOf(".");
+                exponentNewIdx = (baseNumStr[0] + "." + baseNumStr.slice(1) + decimalNumStr).indexOf(".");
+                e = exponentOldIdx - exponentNewIdx;
+
+                // infinity shenangigans
+                if (e > 127){
+                    exponentRepBits = "11111111";
+                    mantissaRepBits = "00000000000000000000000";
+                }
+                else{
+                    ePrime = e + 127;
+
+                    quotient = ePrime;
+                    while (quotient > 0){
+                        remainder = quotient % 2;
+                        quotient = Math.floor(quotient / 2);
+                        exponentRepBits = remainder + exponentRepBits;
+                    }
+                    exponentRepBits = exponentRepBits.padStart(8, "0");
+
+                    mantissaRepBits = baseNumStr.slice(1) + decimalNumStr;
+                }
+            }else{
+                exponentOldIdx = (baseNumStr + "." + decimalNumStr).indexOf(".");
+                baseNumStr = decimalNumStr.slice(0, (decimalNumStr.indexOf("1") + 1));
+                decimalNumStr = decimalNumStr.slice(decimalNumStr.indexOf("1") + 1);
+                exponentNewIdx = (baseNumStr + "." + decimalNumStr).indexOf(".");
+                e = exponentOldIdx - exponentNewIdx;
+                baseNumStr = Number(baseNumStr).toString();
+
+                if (e < -126){
+                    exponentRepBits = "00000000";
+
+                    while(e < -126){
+                        baseNumStr = "0" + baseNumStr;
+                        e++;
+                    }
+
+                    mantissaRepBits = baseNumStr.slice(1) + decimalNumStr;
+                }
+                else{
+                    ePrime = e + 127;
+
+                    quotient = ePrime;
+                    while (quotient > 0){
+                        remainder = quotient % 2;
+                        quotient = Math.floor(quotient / 2);
+                        exponentRepBits = remainder + exponentRepBits;
+                    }
+                    exponentRepBits = exponentRepBits.padStart(8, "0");
+                    mantissaRepBits = baseNumStr.slice(1) + decimalNumStr;
+                }
+            }
+
+
+
+            if (mantissaRepBits[23] != "1"){
+                mantissaRepBits = mantissaRepBits.slice(0,23).padEnd(23, "0");
+            }
+            else{
+                let bPass = false;
+                for (let i = 24; i < mantissaRepBits.length; i++){
+                    if (mantissaRepBits[i] == '1'){
+                        bPass = true;
+                    }
+                }
+
+                if (bPass == true){
+                    mantissaRepBits = (parseInt(mantissaRepBits.slice(0,23).padEnd(23, "0"),2) + 1).toString(2).padStart(23, "0");
+                }
+                else{
+                    // Number can round a decimal close to the midpoint to the midpoint itself.
+                    const hiddenBit = exponentRepBits == "00000000" ? 0 : 2 ** 23;
+                    const keptSignificand = hiddenBit + parseInt(mantissaRepBits.slice(0,23), 2);
+                    const midpointDifference = compareDecimalToMidpoint(inputText, keptSignificand, e);
+                    if (midpointDifference > 0n || (midpointDifference == 0n && mantissaRepBits[22] == "1")){
+                        mantissaRepBits = (parseInt(mantissaRepBits.slice(0,23).padEnd(23, "0"),2) + 1).toString(2).padStart(23, "0");
+                    }
+                    else{
+                        mantissaRepBits = mantissaRepBits.slice(0,23).padEnd(23, "0");
+                    }
+                }
+            }
+
+            if(mantissaRepBits.length > 23){
+                mantissaRepBits = "00000000000000000000000";
+                exponentRepBits = (parseInt(exponentRepBits,2) + 1).toString(2).padStart(8, "0");
+            }
+        }
+
+        allRepBits = signRepBit + exponentRepBits + mantissaRepBits;
+        let hexBits = "";
+        let hexRep = "0x";
+        let hexCounter = 0;
+
+        for (let i = 0; i < allRepBits.length; i++){
+            hexBits = hexBits + allRepBits[i];
+            hexCounter++;
+            if (hexCounter == 4){
+                switch(hexBits){
+                    case "0000": hexRep = hexRep + "0"; break;
+                    case "0001": hexRep = hexRep + "1"; break;
+                    case "0010": hexRep = hexRep + "2"; break;
+                    case "0011": hexRep = hexRep + "3"; break;
+                    case "0100": hexRep = hexRep + "4"; break;
+                    case "0101": hexRep = hexRep + "5"; break;
+                    case "0110": hexRep = hexRep + "6"; break;
+                    case "0111": hexRep = hexRep + "7"; break;
+                    case "1000": hexRep = hexRep + "8"; break;
+                    case "1001": hexRep = hexRep + "9"; break;
+                    case "1010": hexRep = hexRep + "A"; break;
+                    case "1011": hexRep = hexRep + "B"; break;
+                    case "1100": hexRep = hexRep + "C"; break;
+                    case "1101": hexRep = hexRep + "D"; break;
+                    case "1110": hexRep = hexRep + "E"; break;
+                    case "1111": hexRep = hexRep + "F"; break;
+                }
+                hexBits = "";
+                hexCounter = 0;
+            }
+        }
+
+        document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = signRepBit;
+        document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = exponentRepBits;
+        document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = mantissaRepBits;
+        document.getElementById("conversion-card-output-result-hex-answer").textContent = hexRep;
+    }
+    else{
+        errorBox.hidden = false;
+    }
+
+    if (!errorBox.hidden) clearConversionOutput();
 });
 
 clearBtn.addEventListener("click", () => {
-    conversionInput.value = "";
-    conversionError.hidden = true;
-    renderConversion(null);
+    const input = document.getElementById("conversion-card-input-field-id");
+    const errorBox= document.querySelector(".conversion-card-input-text");
+
+    errorBox.hidden = true;
+
+    input.value = "";
+    clearConversionOutput();
 });
 
-function renderConversion(bits) {
-    const binary = bits === null ? "" : bits.toString(2).padStart(32, "0");
-
-    conversionSign.textContent = binary.slice(0, 1);
-    conversionExponent.textContent = binary.slice(1, 9);
-    conversionMantissa.textContent = binary.slice(9);
-    conversionHex.textContent = bits === null
-        ? ""
-        : "0x" + bits.toString(16).toUpperCase().padStart(8, "0");
+function clearConversionOutput(){
+    document.getElementById("conversion-card-output-result-bits-sign_answer").textContent = "";
+    document.getElementById("conversion-card-output-result-bits-exponent_answer").textContent = "";
+    document.getElementById("conversion-card-output-result-bits-mantissa_answer").textContent = "";
+    document.getElementById("conversion-card-output-result-hex-answer").textContent = "";
 }
 
-function decimalToBinary32(text) {
-    const sign = text.startsWith("-") ? BINARY32_SIGN_MASK : 0n;
-    const special = text.toLowerCase();
+function compareDecimalToMidpoint(inputText, keptSignificand, exponent){
+    const [decimal, scientificExponent = "0"] = inputText.replace(/^[+-]/, "").toLowerCase().split("e");
+    const [integer, fraction = ""] = decimal.split(".");
+    const coefficient = BigInt(integer + fraction);
+    const decimalScale = BigInt(scientificExponent) - BigInt(fraction.length);
+    const numerator = decimalScale >= 0n ? coefficient * 10n ** decimalScale : coefficient;
+    const denominator = decimalScale < 0n ? 10n ** -decimalScale : 1n;
 
-    if (special === "nan" || special === "qnan") return 0x7FC00000n;
-    if (special === "snan") return 0x7FA00000n;
-    if (/^[+-]?inf(?:inity)?$/i.test(text)) return sign | BINARY32_INFINITY;
-
-    const match = /^[+-]?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(text);
-    if (!match) return null;
-
-    const [, integer = "", integerFraction, leadingPointFraction, exponentText = "0"] = match;
-    const fraction = integerFraction ?? leadingPointFraction ?? "";
-    const digits = (integer + fraction).replace(/^0+/, "");
-    if (digits === "") return sign;
-
-    const decimalScale = BigInt(exponentText) - BigInt(fraction.length);
-    const decimalOrder = decimalScale + BigInt(digits.length - 1);
-
-    // These orders are outside the range that can round to a finite nonzero binary32.
-    if (decimalOrder > 38n) return sign | BINARY32_INFINITY;
-    if (decimalOrder < -46n) return sign;
-
-    // Keep the decimal as an exact ratio to avoid rounding through binary64.
-    const coefficient = digits.replace(/0+$/, "");
-    const scale = decimalScale + BigInt(digits.length - coefficient.length);
-    const significand = BigInt(coefficient);
-    const numerator = scale >= 0n ? significand * 10n ** scale : significand;
-    const denominator = scale < 0n ? 10n ** -scale : 1n;
-
-    let exponent = floorBinaryExponent(numerator, denominator);
-    if (exponent > 127n) return sign | BINARY32_INFINITY;
-
-    // Subnormal values share the minimum normal exponent but have no hidden bit.
-    if (exponent < -126n) exponent = -126n;
-    const shift = BINARY32_FRACTION_BITS - exponent;
-    const scaledNumerator = shift >= 0n ? numerator << shift : numerator;
-    const scaledDenominator = shift < 0n ? denominator << -shift : denominator;
-    let rounded = roundRatioToEven(scaledNumerator, scaledDenominator);
-
-    if (rounded === BINARY32_HIDDEN_BIT << 1n) {
-        rounded >>= 1n;
-        exponent += 1n;
-    }
-    if (exponent > 127n) return sign | BINARY32_INFINITY;
-    if (rounded < BINARY32_HIDDEN_BIT) return sign | rounded;
-
-    const biasedExponent = exponent + 127n;
-    return sign | (biasedExponent << BINARY32_FRACTION_BITS) | (rounded - BINARY32_HIDDEN_BIT);
-}
-
-function floorBinaryExponent(numerator, denominator) {
-    // The bit lengths give an upper estimate for floor(log2(numerator / denominator)).
-    const estimate = BigInt(numerator.toString(2).length - denominator.toString(2).length);
-    const belowEstimate = estimate >= 0n
-        ? numerator < (denominator << estimate)
-        : (numerator << -estimate) < denominator;
-
-    return belowEstimate ? estimate - 1n : estimate;
-}
-
-function roundRatioToEven(numerator, denominator) {
-    const quotient = numerator / denominator;
-    const twiceRemainder = (numerator % denominator) * 2n;
-    const tieWithOddQuotient = twiceRemainder === denominator && quotient % 2n === 1n;
-
-    return twiceRemainder > denominator || tieWithOddQuotient ? quotient + 1n : quotient;
+    // The midpoint is (2 * keptSignificand + 1) * 2^(exponent - 24).
+    const midpoint = BigInt(2 * keptSignificand + 1) * denominator;
+    const binaryScale = BigInt(exponent - 24);
+    if (binaryScale >= 0n) return numerator - (midpoint << binaryScale);
+    return (numerator << -binaryScale) - midpoint;
 }
