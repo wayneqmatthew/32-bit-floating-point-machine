@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Binary 32-bit Floating-Point Machine</title>
         <link rel="stylesheet" href="style.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
             <div class="nav-tabs">
                 <button class ="tab active" data-target="conversion-section">CONVERSION</button>
                 <button class ="tab" data-target="rounding-section">ROUNDING</button>
-                <button class ="tab">ARITHMETIC</button>
+                <button class ="tab" data-target="arithmetic-section" aria-controls="arithmetic-section">ARITHMETIC</button>
             </div>
         </header>
         <header class="conversion" id="conversion-section">
@@ -113,6 +114,59 @@
 
                             <p class="conversion-card-output-result-hex-field">Round to nearest, ties to even</p>
                             <p id="rounding-even" class="rounding-answer"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="conversion is-hidden" id="arithmetic-section" aria-labelledby="arithmetic-title">
+            <div class="conversion-card-header">
+                <h2 class="conversion-card-header-header" id="arithmetic-title">Single-precision arithmetic</h2>
+                <p class="conversion-card-header-subtitle">Choose an operation and enter two decimal operands.</p>
+            </div>
+
+            <div class="conversion-card-body">
+                <form class="conversion-card-input" id="arithmetic-form">
+                    <label for="arithmetic-operation" class="conversion-card-input-label">Operation</label>
+                    <select id="arithmetic-operation" class="conversion-card-input-field">
+                        <option value="add">Addition (+)</option>
+                        <option value="multiply">Multiplication (×)</option>
+                    </select>
+
+                    <label for="arithmetic-first-operand" class="conversion-card-input-label">First operand</label>
+                    <input id="arithmetic-first-operand" class="conversion-card-input-field" type="text" placeholder="ex. 1.5">
+
+                    <label for="arithmetic-second-operand" class="conversion-card-input-label">Second operand</label>
+                    <input id="arithmetic-second-operand" class="conversion-card-input-field" type="text" placeholder="ex. -2.25">
+
+                    <div class="conversion-card-input-buttons">
+                        <button type="submit" class="conversion-card-input-buttons-convert" disabled>Calculate</button>
+                        <button type="reset" class="conversion-card-input-buttons-clear">Clear</button>
+                    </div>
+                    <p class="conversion-card-header-subtitle">Calculation is currently unavailable.</p>
+                </form>
+
+                <div class="conversion-card-output">
+                    <p class="conversion-card-output-header">Result</p>
+                    <div class="conversion-card-output-result">
+                        <div class="conversion-card-output-result-bits">
+                            <div class="conversion-card-output-result-bits-field">
+                                <p class="conversion-card-output-result-bits-sign">Sign</p>
+                                <p id="arithmetic-result-sign" class="arithmetic-answer">—</p>
+                            </div>
+                            <div class="conversion-card-output-result-bits-field">
+                                <p class="conversion-card-output-result-bits-exponent">Exponent</p>
+                                <p id="arithmetic-result-exponent" class="arithmetic-answer">—</p>
+                            </div>
+                            <div class="conversion-card-output-result-bits-field mantissa-field">
+                                <p class="conversion-card-output-result-bits-mantissa">Mantissa</p>
+                                <p id="arithmetic-result-mantissa" class="arithmetic-answer">—</p>
+                            </div>
+                        </div>
+                        <div class="conversion-card-output-divider"></div>
+                        <div class="conversion-card-output-result-hex">
+                            <p class="conversion-card-output-result-hex-field">Hexadecimal</p>
+                            <p id="arithmetic-result-hex" class="arithmetic-answer">—</p>
                         </div>
                     </div>
                 </div>

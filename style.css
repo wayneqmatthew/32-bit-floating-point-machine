@@ -291,12 +291,17 @@ body{
     z-index: -1;
 }
 
-.conversion-card-input-buttons-convert:hover::after{
+.conversion-card-input-buttons-convert:enabled:hover::after{
     transform:scaleX(1);
 }
 
-.conversion-card-input-buttons-convert:hover{
+.conversion-card-input-buttons-convert:enabled:hover{
     color: #FEFEFE;
+}
+
+.conversion-card-input-buttons-convert:disabled{
+    opacity: 0.5;
+    cursor: default;
 }
 
 .conversion-card-input-buttons-clear::after{
@@ -581,4 +586,41 @@ body{
     font-size: 16px;
     word-break: break-all;
     color: #B3D8FB;
+}
+
+#arithmetic-operation{
+    color-scheme: dark;
+}
+
+.arithmetic-answer{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+#arithmetic-result-sign{ color: #EBA29B; }
+#arithmetic-result-exponent{ color: #BBFCB4; }
+#arithmetic-result-mantissa{ color: #B3D8FB; }
+#arithmetic-result-hex{ color: #F2CD8D; }
+
+@media (max-width: 760px){
+    .nav-tabs{
+        max-width: 100%;
+    }
+
+    .tab{
+        min-width: 0;
+        padding-inline: 4px;
+        font-size: 14px;
+    }
+
+    .conversion{
+        padding: 32px 24px;
+    }
+
+    .conversion-card-body{
+        flex-direction: column;
+        gap: 24px;
+    }
 }
