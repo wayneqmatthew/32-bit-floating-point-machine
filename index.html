@@ -122,7 +122,7 @@
         <section class="conversion is-hidden" id="arithmetic-section" aria-labelledby="arithmetic-title">
             <div class="conversion-card-header">
                 <h2 class="conversion-card-header-header" id="arithmetic-title">Single-precision arithmetic</h2>
-                <p class="conversion-card-header-subtitle">Choose an operation and enter two decimal operands.</p>
+                <p class="conversion-card-header-subtitle">IEEE 754 single-precision arithmetic using round-to-nearest, ties-to-even.</p>
             </div>
 
             <div class="conversion-card-body">
@@ -133,17 +133,19 @@
                         <option value="multiply">Multiplication (×)</option>
                     </select>
 
-                    <label for="arithmetic-first-operand" class="conversion-card-input-label">First operand</label>
-                    <input id="arithmetic-first-operand" class="conversion-card-input-field" type="text" placeholder="ex. 1.5">
+                    <!-- The info icon documents the accepted decimal and IEEE hexadecimal formats. -->
+                    <label for="arithmetic-first-operand" class="conversion-card-input-label">First operand <span class="input-info" title="Accepts decimal values, scientific notation, NaN, Infinity, or IEEE hexadecimal such as FFED. Decimal values are converted directly to single precision; hexadecimal values remain exact." aria-label="Accepted first operand formats">i</span></label>
+                    <input id="arithmetic-first-operand" class="conversion-card-input-field" type="text" placeholder="ex. 1.5, FFED, or 0x3FC00000">
 
-                    <label for="arithmetic-second-operand" class="conversion-card-input-label">Second operand</label>
-                    <input id="arithmetic-second-operand" class="conversion-card-input-field" type="text" placeholder="ex. -2.25">
+                    <!-- The second operand follows the same validation rules as the first. -->
+                    <label for="arithmetic-second-operand" class="conversion-card-input-label">Second operand <span class="input-info" title="Accepts decimal values, scientific notation, NaN, Infinity, or IEEE hexadecimal values from 1 to 8 digits. Decimal values are converted directly to single precision; hexadecimal values remain exact." aria-label="Accepted second operand formats">i</span></label>
+                    <input id="arithmetic-second-operand" class="conversion-card-input-field" type="text" placeholder="ex. -2.25 or 0x40000000">
 
                     <div class="conversion-card-input-buttons">
-                        <button type="submit" class="conversion-card-input-buttons-convert" disabled>Calculate</button>
+                        <button type="submit" class="conversion-card-input-buttons-convert">Calculate</button>
                         <button type="reset" class="conversion-card-input-buttons-clear">Clear</button>
                     </div>
-                    <p class="conversion-card-header-subtitle">Calculation is currently unavailable.</p>
+                    <p id="arithmetic-input-status" class="conversion-card-header-subtitle" role="status">Enter two operands to continue.</p>
                 </form>
 
                 <div class="conversion-card-output">
@@ -167,6 +169,16 @@
                         <div class="conversion-card-output-result-hex">
                             <p class="conversion-card-output-result-hex-field">Hexadecimal</p>
                             <p id="arithmetic-result-hex" class="arithmetic-answer">—</p>
+                            <p class="conversion-card-output-result-hex-field">Decimal (normalized)</p>
+                            <p id="arithmetic-result-decimal" class="arithmetic-answer">—</p>
+                            <p class="conversion-card-output-result-hex-field">Decimal (unnormalized)</p>
+                            <p id="arithmetic-result-decimal-unnormalized" class="arithmetic-answer">—</p>
+                        </div>
+                        <div class="conversion-card-output-divider"></div>
+                        <div class="arithmetic-process">
+                            <p class="conversion-card-output-result-hex-field">Calculation process</p>
+                            <p id="arithmetic-step-instruction" class="arithmetic-step-instruction">Enter two operands and click Calculate.</p>
+                            <pre id="arithmetic-steps" class="arithmetic-steps" aria-live="polite"></pre>
                         </div>
                     </div>
                 </div>
@@ -184,5 +196,6 @@
         <script src="js/convert.js"></script>
         <script src="js/utils.js"></script>
         <script src="js/rounding.js"></script>
+        <script src="js/multiply.js"></script>
     </body>
 </html>

@@ -201,6 +201,23 @@ body{
     color: #FEFEFE;
 }
 
+/* Small hoverable and keyboard-readable indicator for input-format help. */
+.input-info{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    border: 1px solid #5E8EF7;
+    border-radius: 50%;
+    color: #5E8EF7;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: help;
+    vertical-align: 1px;
+}
+
 .conversion-card-input{
     display: flex;
     flex-direction: column;
@@ -597,6 +614,31 @@ body{
     font-family: 'Inter', sans-serif;
     font-size: 16px;
     overflow-wrap: anywhere;
+}
+
+.arithmetic-process{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arithmetic-step-instruction{
+    margin: 0;
+    color: #FEFEFE;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.arithmetic-steps{
+    min-height: 24px;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #B3D8FB;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
 }
 
 #arithmetic-result-sign{ color: #EBA29B; }
